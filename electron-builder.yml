@@ -1,0 +1,27 @@
+appId: com.switchboard.app
+productName: Switchboard
+directories:
+  buildResources: build
+asar: true
+asarUnpack:
+  # The native .node binary cannot be loaded from inside the asar archive.
+  - "**/node_modules/node-pty/**"
+files:
+  - "out/**/*"
+  - "package.json"
+  - "!**/.vite/**"
+npmRebuild: true
+mac:
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSUserNotificationAlertStyle: alert
+    LSUIElement: false
