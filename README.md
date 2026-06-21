@@ -7,6 +7,8 @@ lose your terminals when you close the app — they run in a background daemon.
 > Built with Electron + React + xterm.js + node-pty. Inspired by "mission control"–style
 > dashboards.
 
+![Switchboard — an overview grid of live Claude Code session tiles](docs/screenshot.png)
+
 ## Why it exists
 
 When you run several Claude Code sessions at once, a normal terminal app makes you
@@ -24,6 +26,20 @@ hunt through tabs. Switchboard gives you:
 - **Per-tile zoom** — independent font size per session, persisted, with no ghosting.
 - **Favorites** — star a session (★) to save its folder, name, and color; favorited tiles
   reopen automatically on a cold start, so your go-to project sessions are always there.
+
+## Install (Apple Silicon)
+
+Switchboard is an unsigned hobby build (no Apple notarization), so macOS Gatekeeper warns on
+first launch — you trust it the way you'd trust any code you build yourself.
+
+1. Download the latest **`Switchboard-<version>-arm64.dmg`** from the
+   [Releases](https://github.com/LoganPederson/switchboard/releases) page.
+2. Open the `.dmg` and drag **Switchboard** into **Applications**.
+3. On first launch, **right-click the app → Open** (once) to get past the "unidentified
+   developer" prompt — or run
+   `xattr -dr com.apple.quarantine /Applications/Switchboard.app`.
+
+Prefer to build it yourself? See [Develop](#develop) and [Package](#package) below.
 
 ## Architecture
 
